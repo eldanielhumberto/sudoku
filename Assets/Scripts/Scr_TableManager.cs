@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class Scr_TableManager : MonoBehaviour
 {
-    public const float SPACING = 1.4f;
 
+    private const float SPACING = 1.4f;
+    
     private List<Vector2> prev_positions = new List<Vector2>();
     private int[,] matrix = new int[4, 4];
 
     public GameObject origin_cell;
     public GameObject number_cell;
-
     public Sprite[] spr_numbers;
 
     private void Start()
