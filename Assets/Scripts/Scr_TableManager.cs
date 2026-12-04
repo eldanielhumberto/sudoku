@@ -7,29 +7,12 @@ public class Scr_TableManager : MonoBehaviour
     public const float SPACING = 1.4f;
 
     private List<Vector2> prev_positions = new List<Vector2>();
+    private int[,] matrix = new int[4, 4];
 
     public GameObject origin_cell;
     public GameObject number_cell;
 
     public Sprite[] spr_numbers;
-
-    [System.Serializable]
-    public struct Row
-    {
-        public int[] columns;
-    }
-    public Row[] rows = new Row[4];
-
-    void Awake()
-    {
-        for (int x = 0; x < rows.Length; x++)
-        {
-            if (rows[x].columns == null || rows[x].columns.Length != 4)
-            {
-                rows[x].columns = new int[4];
-            }
-        }
-    }
 
     private void Start()
     {
@@ -77,7 +60,7 @@ public class Scr_TableManager : MonoBehaviour
         {
             targetY = randomY - 1;
         }
-        rows[targetX].columns[targetY] = random_number + 1;
+        matrix[targetX, targetY] = random_number + 1;
     }
 
 }
