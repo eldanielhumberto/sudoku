@@ -2619,9 +2619,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585733690660d2a418ac7335e1a067a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scr_TableManager
-  origin_cell: {fileID: 1273093630}
-  number_cell: {fileID: 6182557655757635956, guid: fd6ca2edffd002f49a5494b44ec29b3c, type: 3}
-  spr_numbers:
+  originCell: {fileID: 1273093630}
+  numberCell: {fileID: 6182557655757635956, guid: fd6ca2edffd002f49a5494b44ec29b3c, type: 3}
+  sprNumbers:
   - {fileID: 7215217016011736164, guid: e0bbea69511725749bd3a0db196a5aa9, type: 3}
   - {fileID: 7616468694739603170, guid: 7b9a45d74e976ee4889702c465aefd7f, type: 3}
   - {fileID: 6403115353491557607, guid: 13a51e3182ecf374cb670e56b6b1d97c, type: 3}

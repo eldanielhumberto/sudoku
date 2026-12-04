@@ -1,18 +1,16 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Scr_TableManager : MonoBehaviour
 {
-
     private const float SPACING = 1.4f;
     
-    private List<Vector2> prev_positions = new List<Vector2>();
-    private int[,] matrix = new int[4, 4];
+    private List<Vector2> _prevPositions = new List<Vector2>();
+    private int[,] _matrix = new int[4, 4];
 
-    public GameObject origin_cell;
-    public GameObject number_cell;
-    public Sprite[] spr_numbers;
+    public GameObject originCell;
+    public GameObject numberCell;
+    public Sprite[] sprNumbers;
 
     private void Start()
     {
@@ -26,30 +24,30 @@ public class Scr_TableManager : MonoBehaviour
     {
         int randomX = Random.Range(0, 4);
         int randomY = Random.Range(0, 4);
-        int random_number = Random.Range(0, spr_numbers.Length);
+        int randomNumber = Random.Range(0, sprNumbers.Length);
 
-        float posX = origin_cell.transform.position.x + (randomX * SPACING);
-        float posY = origin_cell.transform.position.y + (randomY * SPACING * -1);
+        float posX = originCell.transform.position.x + (randomX * SPACING);
+        float posY = originCell.transform.position.y + (randomY * SPACING * -1);
 
-        Vector2 spawn_position = new(posX, posY);
+        Vector2 spawnPosition = new(posX, posY);
 
-        while (prev_positions.Contains(spawn_position))
+        while (_prevPositions.Contains(spawnPosition))
         {
             randomX = Random.Range(0, 4);
             randomY = Random.Range(0, 4);
 
-            posX = origin_cell.transform.position.x + (randomX * SPACING);
-            posY = origin_cell.transform.position.y + (randomY * SPACING * -1);
+            posX = originCell.transform.position.x + (randomX * SPACING);
+            posY = originCell.transform.position.y + (randomY * SPACING * -1);
 
-            spawn_position = new(posX, posY);
+            spawnPosition = new(posX, posY);
         }
 
-        prev_positions.Add(spawn_position);
+        _prevPositions.Add(spawnPosition);
 
-        GameObject new_number = Instantiate(number_cell, spawn_position, Quaternion.identity);
+        GameObject newNumber = Instantiate(numberCell, spawnPosition, Quaternion.identity);
 
-        SpriteRenderer number_spr = new_number.GetComponent<SpriteRenderer>();
-        number_spr.sprite = spr_numbers[random_number];
+        SpriteRenderer numberSpr = newNumber.GetComponent<SpriteRenderer>();
+        numberSpr.sprite = sprNumbers[randomNumber];
 
         int targetX = randomX;
         int targetY = randomY;
@@ -60,7 +58,7 @@ public class Scr_TableManager : MonoBehaviour
         {
             targetY = randomY - 1;
         }
-        matrix[targetX, targetY] = random_number + 1;
+        _matrix[targetX, targetY] = randomNumber + 1;
     }
 
 }
