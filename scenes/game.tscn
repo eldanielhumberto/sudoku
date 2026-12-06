@@ -4,7 +4,67 @@
 [ext_resource type="Texture2D" uid="uid://bt27f3qrllujd" path="res://sprites/numbers_on_board_sheet.png" id="2_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://btmqq8eop7mnb" path="res://sprites/numbers_sheet.png" id="3_iywne"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nglv8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnu2h"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbhrr"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iywne"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p57ef"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5sy4"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gee14"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tnpc"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvpfn"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvuet"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca42v"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rysoc"]
+atlas = ExtResource("2_lbhrr")
+region = Rect2(64, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssvqc"]
 atlas = ExtResource("2_lbhrr")
 region = Rect2(64, 0, 16, 0)
 
@@ -54,67 +114,67 @@ metadata/_edit_group_ = true
 
 [node name="1" type="TextureButton" parent="Board" unique_id=1939587719]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_lnu2h")
 
 [node name="2" type="TextureButton" parent="Board" unique_id=313068703]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_lbhrr")
 
 [node name="3" type="TextureButton" parent="Board" unique_id=1329562703]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_iywne")
 
 [node name="4" type="TextureButton" parent="Board" unique_id=1772263700]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_p57ef")
 
 [node name="5" type="TextureButton" parent="Board" unique_id=1273822374]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_u5sy4")
 
 [node name="6" type="TextureButton" parent="Board" unique_id=767350835]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_gee14")
 
 [node name="7" type="TextureButton" parent="Board" unique_id=264756641]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_0tnpc")
 
 [node name="8" type="TextureButton" parent="Board" unique_id=347675138]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_vtaks")
 
 [node name="9" type="TextureButton" parent="Board" unique_id=1447903719]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_kvpfn")
 
 [node name="10" type="TextureButton" parent="Board" unique_id=353321013]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_dinhu")
 
 [node name="11" type="TextureButton" parent="Board" unique_id=1682487693]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_kvuet")
 
 [node name="12" type="TextureButton" parent="Board" unique_id=93781430]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_trtic")
 
 [node name="13" type="TextureButton" parent="Board" unique_id=1072806751]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_ir15t")
 
 [node name="14" type="TextureButton" parent="Board" unique_id=1455825112]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_ca42v")
 
 [node name="15" type="TextureButton" parent="Board" unique_id=1662341422]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_rysoc")
 
 [node name="16" type="TextureButton" parent="Board" unique_id=1861937682]
 layout_mode = 2
-texture_normal = SubResource("AtlasTexture_nglv8")
+texture_normal = SubResource("AtlasTexture_ssvqc")
 
 [node name="ButonNumbers" type="GridContainer" parent="." unique_id=962660197]
 layout_mode = 1
