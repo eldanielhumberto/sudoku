@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dbcrgl73s27ky"]
+
+[ext_resource type="Texture2D" uid="uid://bt27f3qrllujd" path="res://sprites/numbers_on_board_sheet.png" id="1_ompdh"]
+
+[node name="NumberInCell" type="StaticBody2D" unique_id=57832307]
+
+[node name="spr" type="Sprite2D" parent="." unique_id=184188598]
+texture = ExtResource("1_ompdh")
