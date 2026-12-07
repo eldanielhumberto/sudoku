@@ -25,7 +25,9 @@ Open the project using unity and run it.
 
 ---
 
-Contributions are open! Got an idea for this mini-project? Feel free to open a pull request — all ideas are welcome and will be taken into account.
+<p align="center">
+    Contributions are open! Got an idea for this mini-project? Feel free to open a pull request — all ideas are welcome and will be taken into account.
+</p>
 
 <p align="center">
   Made with ❤️ and passion for video games.
