@@ -2,18 +2,18 @@ extends Control
 
 @onready var board_container: GridContainer = $Board
 @export var numbers_count = 4
+var board: Array[Array] = []
 
-const BOARD_SIZE = 4
+const CELL_EMPTY_X_POSITION = 64
 const SPRITE_SIZE = 16
-
-@export var board: Array[Array] = []
+const BOARD_SIZE = 4
 
 func _ready() -> void:
 	randomize()
 	
 	_fill_board()
 	_generate_numbers_in_board()
-	_print_board()
+	# _print_board()
 
 func _fill_board():
 	for row in range(BOARD_SIZE):
@@ -34,9 +34,36 @@ func _generate_numbers_in_board():
 		while !isValidPosition:
 			isValidPosition = true
 			
-			if (button.texture_normal as AtlasTexture).region.position.x != 64:
+			var quadrant_x: int = (rand_x / 2) * 2
+			var quadrant_y: int = (rand_y / 2) * 2
+			
+			# Detect duplicate number in the same position
+			if button.texture_normal.region.position.x != CELL_EMPTY_X_POSITION:
 				isValidPosition = false
 			
+			# Detect duplicate number in the same row
+			for col in range(BOARD_SIZE):
+				if board[rand_x][col].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
+					isValidPosition = false
+					break
+			
+			# Detect duplicate number in the same column
+			for row in range(BOARD_SIZE):
+				if board[row][rand_y].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
+					isValidPosition = false
+					break
+			
+			# Detect duplicate number in the same square
+			for row in range(quadrant_x, quadrant_x + 2):
+				for col in range(quadrant_y, quadrant_y + 2):
+					if board[row][col].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
+						isValidPosition = false
+						break
+				
+				if !isValidPosition:
+					break;
+			
+			# Set new position
 			if !isValidPosition:
 				rand_x = randi_range(0, BOARD_SIZE - 1)
 				rand_y = randi_range(0, BOARD_SIZE - 1)
@@ -44,9 +71,9 @@ func _generate_numbers_in_board():
 				
 				button = board[rand_x][rand_y]
 
-		(button.texture_normal as AtlasTexture).region = Rect2i(SPRITE_SIZE * rand_n, 0, SPRITE_SIZE, SPRITE_SIZE)
-		board[rand_x][rand_y] = button
-		
+		button.texture_normal.region = Rect2i(SPRITE_SIZE * rand_n, 0, SPRITE_SIZE, SPRITE_SIZE)
+	
+
 func _print_board():
 	for row in range(BOARD_SIZE):
 		for column in range(BOARD_SIZE):

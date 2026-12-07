@@ -92,6 +92,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lnu2h")
+numbers_count = 6
 
 [node name="Board" type="GridContainer" parent="." unique_id=1472489664]
 layout_mode = 1
