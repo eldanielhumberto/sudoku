@@ -54,8 +54,8 @@ func _generate_numbers_in_board():
 					break
 			
 			# Detect duplicate number in the same square
-			for row in range(quadrant_x, quadrant_x + 2):
-				for col in range(quadrant_y, quadrant_y + 2):
+			for row in range(quadrant_x, quadrant_x + (BOARD_SIZE / 2)):
+				for col in range(quadrant_y, quadrant_y + (BOARD_SIZE / 2)):
 					if board[row][col].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
 						isValidPosition = false
 						break

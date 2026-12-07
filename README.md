@@ -1,5 +1,7 @@
 # Sudoku Godot
 
+![screenshot_1](./docs/images/screenshot_1.png)
+
 > This project is a recreation of the Sudoku game.
 
 ---
