@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ox70elpelnd2" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://bt27f3qrllujd" path="res://sprites/numbers_on_board_sheet.png" id="2_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://btmqq8eop7mnb" path="res://sprites/numbers_sheet.png" id="3_iywne"]
+[ext_resource type="Theme" uid="uid://bpdwpk88sjxs5" path="res://themes/font_theme.tres" id="4_lbhrr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lnu2h"]
 atlas = ExtResource("2_lbhrr")
@@ -84,128 +85,167 @@ region = Rect2(32, 0, 16, 0)
 atlas = ExtResource("3_iywne")
 region = Rect2(48, 0, 16, 0)
 
-[node name="Game" type="Control" unique_id=1519465836]
+[node name="Game" type="Node2D" unique_id=356876992]
+script = ExtResource("1_lnu2h")
+numbers_count = 6
+
+[node name="Controls" type="CanvasLayer" parent="." unique_id=1551365965]
+
+[node name="GUI" type="Control" parent="Controls" unique_id=1609592941]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_lnu2h")
-numbers_count = 6
 
-[node name="Board" type="GridContainer" parent="." unique_id=1472489664]
+[node name="Time" type="Label" parent="Controls/GUI" unique_id=1901421756]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.5
+offset_top = 70.0
+offset_right = 92.5
+offset_bottom = 105.0
+grow_horizontal = 2
+theme = ExtResource("4_lbhrr")
+text = "01:00 min"
+
+[node name="Attempts" type="Label" parent="Controls/GUI" unique_id=1934075589]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_top = 121.0
+offset_right = 125.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme = ExtResource("4_lbhrr")
+text = "Attempts 1/3"
+
+[node name="Game" type="Control" parent="Controls" unique_id=2144886416]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Board" type="GridContainer" parent="Controls/Game" unique_id=1472489664]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -163.0
-offset_top = -215.99995
-offset_right = -102.0
-offset_bottom = -154.99995
+offset_left = -30.5
+offset_top = -30.5
+offset_right = 30.5
+offset_bottom = 30.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(5, 5)
+pivot_offset = Vector2(30.599998, 30.400002)
 theme_override_constants/h_separation = -1
 theme_override_constants/v_separation = -1
 columns = 4
-metadata/_edit_group_ = true
 
-[node name="1" type="TextureButton" parent="Board" unique_id=1939587719]
+[node name="1" type="TextureButton" parent="Controls/Game/Board" unique_id=1939587719]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_lnu2h")
 
-[node name="2" type="TextureButton" parent="Board" unique_id=313068703]
+[node name="2" type="TextureButton" parent="Controls/Game/Board" unique_id=313068703]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_lbhrr")
 
-[node name="3" type="TextureButton" parent="Board" unique_id=1329562703]
+[node name="3" type="TextureButton" parent="Controls/Game/Board" unique_id=1329562703]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_iywne")
 
-[node name="4" type="TextureButton" parent="Board" unique_id=1772263700]
+[node name="4" type="TextureButton" parent="Controls/Game/Board" unique_id=1772263700]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_p57ef")
 
-[node name="5" type="TextureButton" parent="Board" unique_id=1273822374]
+[node name="5" type="TextureButton" parent="Controls/Game/Board" unique_id=1273822374]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_u5sy4")
 
-[node name="6" type="TextureButton" parent="Board" unique_id=767350835]
+[node name="6" type="TextureButton" parent="Controls/Game/Board" unique_id=767350835]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_gee14")
 
-[node name="7" type="TextureButton" parent="Board" unique_id=264756641]
+[node name="7" type="TextureButton" parent="Controls/Game/Board" unique_id=264756641]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_0tnpc")
 
-[node name="8" type="TextureButton" parent="Board" unique_id=347675138]
+[node name="8" type="TextureButton" parent="Controls/Game/Board" unique_id=347675138]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_vtaks")
 
-[node name="9" type="TextureButton" parent="Board" unique_id=1447903719]
+[node name="9" type="TextureButton" parent="Controls/Game/Board" unique_id=1447903719]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_kvpfn")
 
-[node name="10" type="TextureButton" parent="Board" unique_id=353321013]
+[node name="10" type="TextureButton" parent="Controls/Game/Board" unique_id=353321013]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_dinhu")
 
-[node name="11" type="TextureButton" parent="Board" unique_id=1682487693]
+[node name="11" type="TextureButton" parent="Controls/Game/Board" unique_id=1682487693]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_kvuet")
 
-[node name="12" type="TextureButton" parent="Board" unique_id=93781430]
+[node name="12" type="TextureButton" parent="Controls/Game/Board" unique_id=93781430]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_trtic")
 
-[node name="13" type="TextureButton" parent="Board" unique_id=1072806751]
+[node name="13" type="TextureButton" parent="Controls/Game/Board" unique_id=1072806751]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_ir15t")
 
-[node name="14" type="TextureButton" parent="Board" unique_id=1455825112]
+[node name="14" type="TextureButton" parent="Controls/Game/Board" unique_id=1455825112]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_ca42v")
 
-[node name="15" type="TextureButton" parent="Board" unique_id=1662341422]
+[node name="15" type="TextureButton" parent="Controls/Game/Board" unique_id=1662341422]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_rysoc")
 
-[node name="16" type="TextureButton" parent="Board" unique_id=1861937682]
+[node name="16" type="TextureButton" parent="Controls/Game/Board" unique_id=1861937682]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_ssvqc")
 
-[node name="ButonNumbers" type="GridContainer" parent="." unique_id=962660197]
+[node name="ButonNumbers" type="GridContainer" parent="Controls/Game" unique_id=962660197]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -162.00003
-offset_top = -213.00003
-offset_right = -86.0
-offset_bottom = -197.0
+offset_left = -38.0
+offset_top = -147.0
+offset_right = 38.0
+offset_bottom = -131.0
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(4, 4)
+pivot_offset = Vector2(37.500008, 8.75)
 columns = 4
 metadata/_edit_group_ = true
 
-[node name="1" type="TextureButton" parent="ButonNumbers" unique_id=659448752]
+[node name="1" type="TextureButton" parent="Controls/Game/ButonNumbers" unique_id=659448752]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_j1wst")
 
-[node name="2" type="TextureButton" parent="ButonNumbers" unique_id=378960848]
+[node name="2" type="TextureButton" parent="Controls/Game/ButonNumbers" unique_id=378960848]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_fv4ni")
 
-[node name="3" type="TextureButton" parent="ButonNumbers" unique_id=2060609918]
+[node name="3" type="TextureButton" parent="Controls/Game/ButonNumbers" unique_id=2060609918]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_dxjtj")
 
-[node name="4" type="TextureButton" parent="ButonNumbers" unique_id=577230262]
+[node name="4" type="TextureButton" parent="Controls/Game/ButonNumbers" unique_id=577230262]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_dun80")

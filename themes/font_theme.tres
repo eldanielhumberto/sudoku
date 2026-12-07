@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://bpdwpk88sjxs5"]
+
+[ext_resource type="FontFile" uid="uid://cekf8ebrte427" path="res://fonts/aseprite.otf" id="1_1y3r0"]
+
+[resource]
+default_font = ExtResource("1_1y3r0")
+default_font_size = 35
+Label/colors/font_color = Color(0.9411765, 0.9647059, 0.9411765, 1)

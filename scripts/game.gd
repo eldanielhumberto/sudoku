@@ -1,6 +1,6 @@
-extends Control
+extends Node2D
 
-@onready var board_container: GridContainer = $Board
+@onready var board_container: GridContainer = $Controls/Game/Board
 @export var numbers_count = 4
 var board: Array[Array] = []
 
