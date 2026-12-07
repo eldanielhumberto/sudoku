@@ -20,7 +20,7 @@ Navigate to the project directory:
 cd sudot
 ```
 
-Open the project using unity and run it.
+Open the project using godot and run it.
 
 
 ## Contribution
