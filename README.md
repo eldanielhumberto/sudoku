@@ -1,20 +1,12 @@
-# Sudoku Godot
+# Sudot
 
 ![screenshot_1](./docs/images/screenshot_1.png)
 
-> This project is a recreation of the Sudoku game.
+> This project is a recreation of the Sudoku game using godot.
 
 ---
 
-## 🛠️ Technologies
-
-| Technology | Tool |
-|---|---|
-| Game Engine | Godot |
-| Programming Language | GDScript |
-| Art & Design | Aseprite |
-
-## 📥 Installation
+## Installation
 
 Clone the repository:
 
