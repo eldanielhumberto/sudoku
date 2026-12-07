@@ -5,7 +5,6 @@
 This is a recreation of the game Sudoku, built using the Godot engine. The project is currently under development, so for the time being, the board is 4x4.
 The goal is to layer in extra mechanics and 'mini-games' alongside the core Sudoku gameplay, giving it a distinct identity rather than making a straight recreation.
 
----
 
 ## Installation
 
@@ -23,7 +22,6 @@ cd sudot
 
 Open the project using unity and run it.
 
----
 
 ## Contribution
 
