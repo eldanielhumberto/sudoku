@@ -31,52 +31,26 @@ func _fill_board():
 func _generate_numbers_in_board():
 	for i in range(numbers_count):
 		var isValidPosition = false
+		
 		var rand_x = randi_range(0, BOARD_SIZE - 1)
 		var rand_y = randi_range(0, BOARD_SIZE - 1)
 		var rand_n = randi_range(0, BOARD_SIZE - 1)
+		var size = SPRITE_SIZE * rand_n
 		
 		var button: TextureButton = board[rand_x][rand_y]
 		while !isValidPosition:
-			isValidPosition = true
-			
-			var quadrant_x: int = (rand_x / 2) * 2
-			var quadrant_y: int = (rand_y / 2) * 2
-			
-			# Detect duplicate number in the same position
-			if button.texture_normal.region.position.x != CELL_EMPTY_X_POSITION:
-				isValidPosition = false
-			
-			# Detect duplicate number in the same row
-			for col in range(BOARD_SIZE):
-				if board[rand_x][col].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
-					isValidPosition = false
-					break
-			
-			# Detect duplicate number in the same column
-			for row in range(BOARD_SIZE):
-				if board[row][rand_y].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
-					isValidPosition = false
-					break
-			
-			# Detect duplicate number in the same square
-			for row in range(quadrant_x, quadrant_x + (BOARD_SIZE / 2)):
-				for col in range(quadrant_y, quadrant_y + (BOARD_SIZE / 2)):
-					if board[row][col].texture_normal.region.position.x == SPRITE_SIZE * rand_n:
-						isValidPosition = false
-						break
-				
-				if !isValidPosition:
-					break;
+			isValidPosition = _detect_valid_position(rand_x, rand_y, size, button)
 			
 			# Set new position
 			if !isValidPosition:
 				rand_x = randi_range(0, BOARD_SIZE - 1)
 				rand_y = randi_range(0, BOARD_SIZE - 1)
 				rand_n = randi_range(0, BOARD_SIZE - 1)
+				size = SPRITE_SIZE * rand_n
 				
 				button = board[rand_x][rand_y]
 
-		button.texture_normal.region = Rect2i(SPRITE_SIZE * rand_n, 0, SPRITE_SIZE, SPRITE_SIZE)
+		button.texture_normal.region = Rect2i(size, 0, SPRITE_SIZE, SPRITE_SIZE)
 	
 
 func _print_board():
@@ -85,8 +59,7 @@ func _print_board():
 			print("({0}, {1}): {2}".format([row, column, board[row][column]]))
 			#print("({0}, {1}): {2}".format([row, column, (board[row][column].texture_normal as AtlasTexture).region.position.x]))
 
-func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
-	var button: TextureButton = board_container.get_child(idx)
+func _detect_valid_position(row: int, col: int, spr_size: int, button: TextureButton) -> bool:
 	var isValidPosition = true
 	
 	var quadrant_x: int = (row / 2) * 2
@@ -97,29 +70,35 @@ func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
 	
 	# Detect duplicate number in the same row
 	for y in range(BOARD_SIZE):
-		if board[row][y].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+		if board[row][y].texture_normal.region.position.x == spr_size:
 			isValidPosition = false
 			break
 	
 	# Detect duplicate number in the same column
 	for x in range(BOARD_SIZE):
-		if board[x][col].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+		if board[x][col].texture_normal.region.position.x == spr_size:
 			isValidPosition = false
 			break
 	
 	# Detect duplicate number in the same square
 	for x in range(quadrant_x, quadrant_x + (BOARD_SIZE / 2)):
 		for y in range(quadrant_y, quadrant_y + (BOARD_SIZE / 2)):
-			if board[x][y].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+			if board[x][y].texture_normal.region.position.x == spr_size:
 				isValidPosition = false
 				break
 				
 			if !isValidPosition:
 				break;
 	
-	if !isValidPosition: return
+	return isValidPosition
+
+func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
+	var button: TextureButton = board_container.get_child(idx)
+	var size = SPRITE_SIZE * (selected_number - 1)
 	
-	button.texture_normal.region = Rect2i(SPRITE_SIZE * (selected_number - 1), 0, SPRITE_SIZE, SPRITE_SIZE)
+	if !_detect_valid_position(row, col, size, button): return
+	
+	button.texture_normal.region = Rect2i(size, 0, SPRITE_SIZE, SPRITE_SIZE)
 	print("Set {0} in ({1}, {2}) coords".format([selected_number, row, col]))
 
 func _on_number_button_pressed(number: int) -> void:
