@@ -2,7 +2,9 @@ extends Node2D
 
 @onready var board_container: GridContainer = $Controls/Game/Board
 @export var numbers_count = 4
+
 var board: Array[Array] = []
+var selected_number: int
 
 const CELL_EMPTY_X_POSITION = 64
 const SPRITE_SIZE = 16
@@ -20,7 +22,10 @@ func _fill_board():
 		var new_row: Array[TextureButton] = []
 		for column in range(BOARD_SIZE):
 			var idx = column + (row * BOARD_SIZE)
-			new_row.append(board_container.get_child(idx))
+			var button: TextureButton = board_container.get_child(idx)
+			
+			new_row.append(button)
+			button.connect("pressed", _on_set_number_in_cell.bind(row, column, idx))
 		board.append(new_row)
 
 func _generate_numbers_in_board():
@@ -79,3 +84,45 @@ func _print_board():
 		for column in range(BOARD_SIZE):
 			print("({0}, {1}): {2}".format([row, column, board[row][column]]))
 			#print("({0}, {1}): {2}".format([row, column, (board[row][column].texture_normal as AtlasTexture).region.position.x]))
+
+func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
+	var button: TextureButton = board_container.get_child(idx)
+	var isValidPosition = true
+	
+	var quadrant_x: int = (row / 2) * 2
+	var quadrant_y: int = (col / 2) * 2
+	
+	# Detect duplicate number in the same position
+	if button.texture_normal.region.position.x != CELL_EMPTY_X_POSITION: isValidPosition = false
+	
+	# Detect duplicate number in the same row
+	for y in range(BOARD_SIZE):
+		if board[row][y].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+			isValidPosition = false
+			break
+	
+	# Detect duplicate number in the same column
+	for x in range(BOARD_SIZE):
+		if board[x][col].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+			isValidPosition = false
+			break
+	
+	# Detect duplicate number in the same square
+	for x in range(quadrant_x, quadrant_x + (BOARD_SIZE / 2)):
+		for y in range(quadrant_y, quadrant_y + (BOARD_SIZE / 2)):
+			if board[x][y].texture_normal.region.position.x == SPRITE_SIZE * (selected_number - 1):
+				isValidPosition = false
+				break
+				
+			if !isValidPosition:
+				break;
+	
+	if !isValidPosition: return
+	
+	button.texture_normal.region = Rect2i(SPRITE_SIZE * (selected_number - 1), 0, SPRITE_SIZE, SPRITE_SIZE)
+	print("Set {0} in ({1}, {2}) coords".format([selected_number, row, col]))
+	
+
+func _on_number_button_pressed(number: int) -> void:
+	selected_number = number
+	$"Controls/Game/ButonNumbers".emit_signal("set_selected_number", number)
