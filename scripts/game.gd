@@ -121,7 +121,6 @@ func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
 	
 	button.texture_normal.region = Rect2i(SPRITE_SIZE * (selected_number - 1), 0, SPRITE_SIZE, SPRITE_SIZE)
 	print("Set {0} in ({1}, {2}) coords".format([selected_number, row, col]))
-	
 
 func _on_number_button_pressed(number: int) -> void:
 	selected_number = number
