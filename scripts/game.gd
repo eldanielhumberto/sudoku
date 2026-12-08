@@ -25,7 +25,7 @@ func _fill_board():
 			var button: TextureButton = board_container.get_child(idx)
 			
 			new_row.append(0)
-			button.connect("pressed", _on_set_number_in_cell.bind(row, column, idx))
+			button.connect("pressed", _on_set_number_in_cell.bind(row, column))
 		board.append(new_row)
 
 func _generate_numbers_in_board():
@@ -45,7 +45,7 @@ func _generate_numbers_in_board():
 				rand_y = randi_range(0, BOARD_SIZE - 1)
 				rand_n = randi_range(0, BOARD_SIZE)
 
-		board[rand_x][rand_y] = rand_n	
+		board[rand_x][rand_y] = rand_n
 
 func _print_board():
 	for row in range(BOARD_SIZE):
@@ -97,7 +97,7 @@ func _detect_valid_position(row: int, col: int, value) -> bool:
 	
 	return isValidPosition
 
-func _on_set_number_in_cell(row: int, col: int, idx: int) -> void:
+func _on_set_number_in_cell(row: int, col: int) -> void:
 	if !_detect_valid_position(row, col, selected_number): return
 	
 	board[row][col] = selected_number
