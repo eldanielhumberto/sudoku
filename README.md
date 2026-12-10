@@ -30,5 +30,5 @@ Contributions are open! Got an idea for this mini-project? Feel free to open a p
 ---
 
 <p align="center">
-  Made with ❤️ and passion for video games.
+  Made with ❤️ and passion.
 </p>

@@ -13,7 +13,6 @@ const BOARD_SIZE = 4
 
 func _ready() -> void:
 	randomize()
-	
 
 	_new_sudoku_game()
 	for row in range(BOARD_SIZE):
